@@ -1,0 +1,56 @@
+SOFIA SEAFOOD PROTOTYPE - FEATURE IMPROVEMENTS
+
+The following files were added or updated to align the prototype with the Group 6 project proposal.
+
+1. STAFF INTERFACE
+   New file: staff.php
+   - Accessible to existing admin and kitchen accounts (no new database role required).
+   - Displays customer order list, table number, order items, bill total, order status and payment status.
+   - Allows staff to confirm cash received (updates payment_status to Paid).
+   - Allows staff to confirm an order as Completed only when its status is Ready and payment is Paid.
+   - Provides a link to view the digital receipt.
+
+2. DIGITAL RECEIPT
+   New file: receipt.php
+   - Displays order number, table number, date/time, order status, payment method, payment status,
+     ordered items, quantities, line totals and total amount.
+   - Includes Print Receipt and Track Order actions.
+   - Payment page now opens the receipt after the customer confirms a payment method.
+   - Cash orders are clearly shown as UNPAID until staff confirms cash received.
+
+3. REAL-TIME ORDER TRACKING & NOTIFICATION
+   Updated files: track.php and get_status.php
+   - Customer tracking page checks order status every 3 seconds without reloading the page.
+   - Displays an in-page notification when order status or payment status changes.
+   - Requests browser notification permission and displays a browser notification when permission is granted.
+   - Customer must keep the tracking page open and allow browser notifications. This is near-real-time
+     polling, not a push notification service that works while the browser is closed.
+
+4. NAVIGATION
+   - Admin dashboard links to Staff Order & Payment Desk.
+   - Kitchen display links to Staff Order & Payment Desk.
+
+DATABASE
+- No database migration is required. The improvements use the existing orders, order_items and menu tables,
+  including the existing status, payment_method and payment_status columns.
+- Keep your existing restaurant_db database and import it only if it is not already set up.
+
+HOW TO INSTALL
+1. Make a backup copy of your current restaurant_project folder.
+2. Extract the updated restaurant_project folder into htdocs (replace the old project folder after backup).
+3. Keep your existing database named restaurant_db.
+4. Confirm db.php uses your local MySQL username/password.
+5. Start Apache and MySQL in XAMPP.
+6. Open the project in the browser and log in with your existing admin or kitchen account.
+7. Open Staff Order & Payment Desk from the Admin Dashboard or Kitchen Display.
+
+TESTING CHECKLIST
+- Place a customer order and choose Cash. The receipt should show Payment: UNPAID.
+- Open staff.php, find the order, and click Confirm Cash Received. The order should show Paid.
+- For a Ready and Paid order, click Confirm Order Completed.
+- Open the customer's track.php page in another browser/device. Change the order status from kitchen.php.
+  The tracking page should update within approximately 3 seconds and show a notification.
+- Open View / Print Digital Receipt from tracking or staff interface and test Print Receipt.
+
+PAYMENT NOTE
+The existing prototype payment flow remains a simulation. No real bank, card or DuitNow transaction is processed.
